@@ -1,0 +1,76 @@
+[package]
+edition = "2024"
+name = "phone-hub-firmware"
+version = "0.1.0"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# Protocol crate
+phone-hub-protocol = { path = "../protocol" }
+
+# Embassy dependencies
+embassy-stm32 = { version = "0.4.0", features = [
+    "defmt",
+    "stm32l053r8",
+    "unstable-pac",
+    "time-driver-any",
+    "exti",
+    "memory-x",
+] }
+embassy-sync = { version = "0.7.2", features = ["defmt"] }
+embassy-executor = { version = "0.9.0", features = [
+    "arch-cortex-m",
+    "executor-thread",
+    "defmt",
+] }
+embassy-time = { version = "0.5.0", features = [
+    "defmt",
+    "defmt-timestamp-uptime",
+    "tick-hz-32_768",
+] }
+embassy-usb = { version = "0.5.1", features = ["defmt"] }
+embassy-futures = { version = "0.1.2" }
+
+# postcard for serialization
+postcard = { workspace = true, features = ["experimental-derive"] }
+serde = { workspace = true, features = ["derive"] }
+
+# Logging
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+
+# Embedded I/O
+embedded-storage = "0.3.1"
+embedded-io = { version = "0.7.1" }
+embedded-io-async = { version = "0.7.0" }
+
+# Core dependencies
+cortex-m = { version = "0.7.6", features = [
+    "inline-asm",
+    "critical-section-single-core",
+] }
+cortex-m-rt = "0.7.0"
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+heapless = { version = "0.8", default-features = false }
+embedded-hal = "0.2.6"
+static_cell = { version = "2" }
+portable-atomic = { version = "1.5", features = ["unsafe-assume-single-core"] }
+
+
+[package.metadata.embassy]
+build = [
+    { target = "thumbv6m-none-eabi", artifact-dir = "out/examples/stm32l0" },
+]
+
+[profile.dev]
+strip = true
+opt-level = 3
+lto = true
+
+[profile.release]
+strip = true
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1

@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "serialplugin:default",
+    "serialplugin:allow-available-ports",
+    "serialplugin:allow-open",
+    "serialplugin:allow-close",
+    "serialplugin:allow-write",
+    "serialplugin:allow-write-binary",
+    "serialplugin:allow-read",
+    "serialplugin:allow-read-binary"
+  ]
+}
